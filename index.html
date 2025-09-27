@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pfenning Logistics - Your trusted partner in logistics, mobility, manufacturing, and personnel solutions.">
+    <title>Pfenning Logistics - Global Solutions Partner</title>
+    
+    <!-- External Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!--
+    ╔══════════════════════════════════════════════════════════════════╗
+    ║  PFENNING LOGISTICS HOMEPAGE - README & QA CHECKLIST             ║
+    ╠══════════════════════════════════════════════════════════════════╣
+    ║  HOW TO USE THIS FILE:                                           ║
+    ║  1. Search for "TODO:" or "REPLACE:" comments throughout         ║
+    ║  2. Replace placeholder images, video, and logo URLs             ║
+    ║  3. Update text content in each section                          ║
+    ║  4. Adjust brand colors in :root CSS variables if needed         ║
+    ║  5. Test responsiveness and accessibility                        ║
+    ║                                                                  ║
+    ║  QA CHECKLIST:                                                   ║
+    ║  ☐ Open index.html in browser - hero video/image loads          ║
+    ║  ☐ Test mobile view (responsive) using DevTools                 ║
+    ║  ☐ Test keyboard navigation (Tab, Enter, Escape)                ║
+    ║  ☐ Submit contact form - validation works                       ║
+    ║  ☐ Check Intersection Observer animations trigger               ║
+    ║  ☐ Replace all placeholders and verify display                  ║
+    ║  ☐ Test hamburger menu on mobile                                ║
+    ║  ☐ Verify all links and buttons are clickable                   ║
+    ║                                                                  ║
+    ║  KEY LINES TO EDIT:                                              ║
+    ║  • Line ~60: CSS Variables for brand colors                     ║
+    ║  • Line ~200: Logo image source                                 ║
+    ║  • Line ~300: Hero video source                                 ║
+    ║  • Line ~500: Certificate logos                                 ║
+    ║  • Line ~700: News article images                               ║
+    ╚══════════════════════════════════════════════════════════════════╝
+    -->
+    
+    <style>
+        /* ═══════════════════════════════════════════════════════════
+           CSS VARIABLES - EDIT THESE FOR BRAND CUSTOMIZATION
+           ═══════════════════════════════════════════════════════════ */
+        :root {
+            /* Primary Brand Color */
+            --primary-color: #22398e;
+            --primary-dark: #1a2d6f;
+            --primary-light: #2e4bb5;
+            
+            /* Secondary/Accent Color */
+            --accent-color: #ff7a00;
+            --accent-dark: #cc6200;
+            --accent-light: #ff9333;
+            
+            /* System Colors */
+            --success: #28a745;
+            --warning: #ffc107;
+            --error: #dc3545;
+            --info: #17a2b8;
+            
+            /* Neutral Colors */
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #e9ecef;
+            --gray-200: #dee2e6;
+            --gray-300: #ced4da;
+            --gray-400: #adb5bd;
+            --gray-500: #6c757d;
+            --gray-600: #495057;
+            --gray-700: #343a40;
+            --gray-800: #212529;
+            --black: #000000;
+            
+            /* Typography */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --heading-weight: 700;
+            --body-weight: 400;
+            
+            /* Spacing */
+            --section-padding: 5rem 0;
+            --container-max: 1200px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           GLOBAL STYLES
+           ═══════════════════════════════════════════════════════════ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            font-weight: var(--body-weight);
+            line-height: 1.6;
+            color: var(--gray-800);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           TYPOGRAPHY
+           ═══════════════════════════════════════════════════════════ */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: var(--heading-weight);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); }
+        h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+        h4 { font-size: 1.5rem; }
+        h5 { font-size: 1.25rem; }
+        h6 { font-size: 1rem; }
+        
+        p { margin-bottom: 1rem; }
+        
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        
+        a:hover { color: var(--primary-dark); }
+        a:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           UTILITY CLASSES
+           ═══════════════════════════════════════════════════════════ */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            text-align: center;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .btn-accent {
+            background: var(--accent-color);
+            color: var(--white);
+        }
+        
+        .btn-accent:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           HEADER & NAVIGATION
+           ═══════════════════════════════════════════════════════════ */
+        .header {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: all var(--transition-normal);
+        }
+        
+        .header-scrolled {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+        
+        /* TODO: Replace logo image below */
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        
+        .logo img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            color: var(--gray-700);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            border-radius: 4px;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all var(--transition-normal);
+            margin-top: 0.5rem;
+            z-index: 100;
+        }
+        
+        .dropdown:hover .dropdown-menu,
+        .dropdown-menu:focus-within {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-menu li {
+            list-style: none;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            color: var(--gray-700);
+            transition: all var(--transition-fast);
+        }
+        
+        .dropdown-menu a:hover {
+            background: var(--gray-50);
+            color: var(--primary-color);
+        }
+        
+        /* Mega Menu */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            border-radius: 4px;
+            width: 800px;
+            max-width: 90vw;
+            opacity: 0;
+            visibility: hidden;
+            margin-top: 0.5rem;
+            transition: all var(--transition-normal);
+            z-index: 100;
+        }
+        
+        .dropdown:hover .mega-menu,
+        .mega-menu:focus-within {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mega-menu-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            padding: 1.5rem;
+            gap: 2rem;
+        }
+        
+        .mega-menu-column h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .mega-menu-column ul {
+            list-style: none;
+        }
+        
+        .mega-menu-column a {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--gray-700);
+            transition: color var(--transition-fast);
+        }
+        
+        .mega-menu-column a:hover {
+            color: var(--primary-color);
+            padding-left: 0.5rem;
+        }
+        
+        /* Search & Contact Button */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .search-btn {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color var(--transition-fast);
+        }
+        
+        .search-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-700);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        /* Mobile Menu */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--white);
+            z-index: 999;
+            overflow-y: auto;
+            transform: translateX(-100%);
+            transition: transform var(--transition-normal);
+        }
+        
+        .mobile-nav.active {
+            transform: translateX(0);
+        }
+        
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .mobile-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-700);
+        }
+        
+        .mobile-nav-links {
+            list-style: none;
+            padding: 1rem 0;
+        }
+        
+        .mobile-nav-links a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: var(--gray-700);
+            font-weight: 500;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .mobile-nav-links a:hover {
+            background: var(--gray-50);
+            color: var(--primary-color);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           HERO SECTION
+           ═══════════════════════════════════════════════════════════ */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        /* TODO: Replace video source below */
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(34, 57, 142, 0.85) 0%, rgba(34, 57, 142, 0.6) 100%);
+            z-index: 1;
+        }
+        
+        /* Blue Cube Brand Element */
+        .blue-cube {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.15;
+            animation: float 6s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(-50%) rotate(0deg); }
+            50% { transform: translateY(-55%) rotate(5deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: var(--white);
+            max-width: 700px;
+        }
+        
+        .hero-content h1 {
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero-cta .btn-primary {
+            background: var(--accent-color);
+        }
+        
+        .hero-cta .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--white);
+            color: var(--white);
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero-cta .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           SECTIONS GENERAL
+           ═══════════════════════════════════════════════════════════ */
+        .section {
+            padding: var(--section-padding);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           SERVICE CARDS
+           ═══════════════════════════════════════════════════════════ */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--white);
+        }
+        
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card p {
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-link {
+            color: var(--accent-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .service-link:hover {
+            gap: 0.75rem;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           USP SECTION
+           ═══════════════════════════════════════════════════════════ */
+        .usp-section {
+            background: var(--gray-50);
+        }
+        
+        .usp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .usp-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+        
+        .usp-card:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .usp-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .usp-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .usp-card p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           TRUST / CERTIFICATES SECTION
+           ═══════════════════════════════════════════════════════════ */
+        .trust-section {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .trust-section .section-header h2 {
+            color: var(--white);
+        }
+        
+        .trust-section .section-header p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* TODO: Replace certificate logo images below */
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            align-items: center;
+            justify-items: center;
+        }
+        
+        .certificate-logo {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            width: 150px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform var(--transition-normal);
+        }
+        
+        .certificate-logo:hover {
+            transform: scale(1.1);
+        }
+        
+        .certificate-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           INDUSTRIES SECTION
+           ═══════════════════════════════════════════════════════════ */
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .industry-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+        
+        .industry-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .industry-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .industry-card h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           CTA BAND
+           ═══════════════════════════════════════════════════════════ */
+        .cta-band {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-band::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-band h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        
+        .cta-band p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-band .btn-primary {
+            background: var(--white);
+            color: var(--accent-color);
+        }
+        
+        .cta-band .btn-primary:hover {
+            background: var(--gray-100);
+        }
+        
+        .cta-band .btn-secondary {
+            background: transparent;
+            border-color: var(--white);
+            color: var(--white);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           NEWS / PR SECTION
+           ═══════════════════════════════════════════════════════════ */
+        .news-section {
+            background: var(--gray-50);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .news-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* TODO: Replace news article images below */
+        .news-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: var(--gray-200);
+        }
+        
+        .news-content {
+            padding: 1.5rem;
+        }
+        
+        .news-date {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .news-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .news-excerpt {
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+        }
+        
+        .news-link {
+            color: var(--accent-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           CONTACT FORM SECTION
+           ═══════════════════════════════════════════════════════════ */
+        .contact-section {
+            background: var(--white);
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h5 {
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .contact-details p {
+            color: var(--gray-600);
+            margin: 0;
+        }
+        
+        .contact-form {
+            background: var(--gray-50);
+            padding: 2.5rem;
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(34, 57, 142, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .form-error {
+            color: var(--error);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: var(--error);
+        }
+        
+        .form-group.error .form-error {
+            display: block;
+        }
+        
+        .form-success {
+            background: var(--success);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .form-success.show {
+            display: block;
+        }
+        
+        /* TODO: Implement CAPTCHA integration */
+        .captcha-placeholder {
+            background: var(--gray-200);
+            padding: 1rem;
+            border-radius: 4px;
+            text-align: center;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            border: 1px dashed var(--gray-400);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════════════════════════ */
+        .footer {
+            background: var(--gray-800);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h4 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-column p {
+            color: var(--gray-400);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--gray-400);
+            transition: color var(--transition-fast);
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 0.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--gray-700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all var(--transition-fast);
+        }
+        
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-700);
+            border-radius: 4px;
+            background: var(--gray-700);
+            color: var(--white);
+            font-family: inherit;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: var(--gray-500);
+        }
+        
+        .newsletter-form button {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--primary-light);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid var(--gray-700);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .footer-bottom p {
+            color: var(--gray-400);
+            margin: 0;
+        }
+        
+        .legal-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .legal-links a {
+            color: var(--gray-400);
+        }
+        
+        .legal-links a:hover {
+            color: var(--white);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           RESPONSIVE DESIGN
+           ═══════════════════════════════════════════════════════════ */
+        
+        /* Tablets and below */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .mobile-nav {
+                display: block;
+            }
+            
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+            
+            .blue-cube {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+        
+        /* Mobile devices */
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 3rem 0;
+            }
+            
+            .hero {
+                height: 70vh;
+                min-height: 500px;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+            }
+            
+            .hero-cta .btn {
+                width: 100%;
+            }
+            
+            .services-grid,
+            .usp-grid,
+            .news-grid,
+            .industries-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .certificate-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-header {
+                margin-bottom: 2rem;
+            }
+            
+            .blue-cube {
+                display: none;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .legal-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form button {
+                width: 100%;
+            }
+        }
+        
+        /* Small mobile devices */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .header-container {
+                padding: 0.75rem 1rem;
+            }
+            
+            .service-card,
+            .usp-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* High resolution displays */
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         HEADER & NAVIGATION
+         ═══════════════════════════════════════════════════════════ -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <!-- TODO: Replace with your logo image -->
+            <a href="#" class="logo" aria-label="Pfenning Logistics Home">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50'%3E%3Crect fill='%2322398e' width='50' height='50'/%3E%3Ctext x='60' y='35' font-family='Inter, sans-serif' font-size='24' font-weight='800' fill='%2322398e'%3EPFENNING%3C/text%3E%3C/svg%3E" alt="Pfenning Logistics Logo">
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="nav" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                            Services <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li role="menuitem"><a href="#services">All Services</a></li>
+                            <li role="menuitem"><a href="#logistics">Logistics Solutions</a></li>
+                            <li role="menuitem"><a href="#mobility">Mobility Services</a></li>
+                            <li role="menuitem"><a href="#manufacturing">Manufacturing</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                            Industries <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <!-- Mega Menu Example -->
+                        <div class="mega-menu" role="menu">
+                            <div class="mega-menu-content">
+                                <div class="mega-menu-column">
+                                    <h4>Manufacturing</h4>
+                                    <ul role="list">
+                                        <li role="menuitem"><a href="#automotive">Automotive</a></li>
+                                        <li role="menuitem"><a href="#electronics">Electronics</a></li>
+                                        <li role="menuitem"><a href="#aerospace">Aerospace</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-menu-column">
+                                    <h4>Retail & E-commerce</h4>
+                                    <ul role="list">
+                                        <li role="menuitem"><a href="#retail">Retail Logistics</a></li>
+                                        <li role="menuitem"><a href="#ecommerce">E-commerce Fulfillment</a></li>
+                                        <li role="menuitem"><a href="#distribution">Distribution Centers</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-menu-column">
+                                    <h4>Healthcare & Pharma</h4>
+                                    <ul role="list">
+                                        <li role="menuitem"><a href="#healthcare">Healthcare Logistics</a></li>
+                                        <li role="menuitem"><a href="#pharma">Pharmaceutical Transport</a></li>
+                                        <li role="menuitem"><a href="#medical">Medical Equipment</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <li class="nav-item"><a href="#about" class="nav-link">About Us</a></li>
+                    <li class="nav-item"><a href="#news" class="nav-link">News</a></li>
+                </ul>
+                
+                <div class="header-actions">
+                    <button class="search-btn" aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="#contact" class="btn btn-primary">Contact Us</a>
+                </div>
+            </nav>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open mobile menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <div class="mobile-nav-header">
+            <span class="logo">PFENNING</span>
+            <button class="mobile-close" id="mobileClose" aria-label="Close mobile menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#industries">Industries</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+    </nav>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         HERO SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="hero">
+        <!-- TODO: Replace with your hero video source -->
+        <!-- Option 1: Video Background -->
+        <video class="hero-video" autoplay muted loop playsinline poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%2322398e' width='1920' height='1080'/%3E%3C/svg%3E">
+            <source src="your-video-file.mp4" type="video/mp4">
+            <source src="your-video-file.webm" type="video/webm">
+            <!-- TODO: REPLACE ABOVE with actual video files -->
+        </video>
+        
+        <!-- Option 2: Image Background (if no video) -->
+        <!-- Uncomment and use this if you prefer an image slider -->
+        <!-- <img class="hero-video" src="your-hero-image.jpg" alt="Pfenning Logistics Hero"> -->
+        
+        <div class="hero-overlay"></div>
+        
+        <!-- Blue Cube Brand Element -->
+        <svg class="blue-cube" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="cubeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#22398e;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#2e4bb5;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <!-- 3D Cube representation -->
+            <polygon points="100,20 180,60 180,140 100,180" fill="url(#cubeGradient)" opacity="0.9"/>
+            <polygon points="20,60 100,20 100,180 20,140" fill="url(#cubeGradient)" opacity="0.7"/>
+            <polygon points="20,60 100,100 180,60 100,20" fill="url(#cubeGradient)" opacity="1"/>
+        </svg>
+        
+        <div class="container">
+            <div class="hero-content fade-in">
+                <!-- TODO: Replace with your company slogan -->
+                <h1>Global Logistics Solutions That Move Your Business Forward</h1>
+                <p class="hero-subtitle">From logistics and mobility to manufacturing and personnel leasing — we deliver excellence across every mile and every industry.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Talk to an Expert</a>
+                    <a href="#services" class="btn btn-secondary">Explore Our Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         SERVICES SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Core Services</h2>
+                <p>Comprehensive solutions tailored to your business needs, delivered with precision and reliability.</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service Card 1: Logistics -->
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Logistics Solutions</h3>
+                    <p>End-to-end logistics management including warehousing, transportation, and supply chain optimization for seamless operations.</p>
+                    <a href="#" class="service-link">
+                        Learn more <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 2: Mobility -->
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <h3>Mobility Services</h3>
+                    <p>Fleet management, vehicle leasing, and corporate mobility solutions designed to keep your workforce mobile and productive.</p>
+                    <a href="#" class="service-link">
+                        Learn more <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 3: Manufacturing -->
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>Manufacturing</h3>
+                    <p>Precision manufacturing services with quality control, just-in-time production, and lean manufacturing principles.</p>
+                    <a href="#" class="service-link">
+                        Learn more <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 4: Personnel Leasing -->
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Personnel Leasing</h3>
+                    <p>Flexible staffing solutions and talent acquisition to help you scale your workforce efficiently and cost-effectively.</p>
+                    <a href="#" class="service-link">
+                        Learn more <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         USP SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="section usp-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Why Choose Pfenning?</h2>
+                <p>Our commitment to excellence sets us apart in every aspect of our service delivery.</p>
+            </div>
+            
+            <div class="usp-grid">
+                <div class="usp-card fade-in">
+                    <div class="usp-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>24/7 Availability</h4>
+                    <p>Round-the-clock support and monitoring to ensure your operations never stop.</p>
+                </div>
+                
+                <div class="usp-card fade-in">
+                    <div class="usp-icon">
+                        <i class="fas fa-globe-europe"></i>
+                    </div>
+                    <h4>Global Reach</h4>
+                    <p>International network spanning multiple continents with local expertise.</p>
+                </div>
+                
+                <div class="usp-card fade-in">
+                    <div class="usp-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Quality Certified</h4>
+                    <p>ISO certified processes ensuring the highest standards in every operation.</p>
+                </div>
+                
+                <div class="usp-card fade-in">
+                    <div class="usp-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4>Sustainable Solutions</h4>
+                    <p>Eco-friendly practices that reduce your carbon footprint and environmental impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         TRUST / CERTIFICATES SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="section trust-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Trusted By Industry Leaders</h2>
+                <p>Our certifications and partnerships demonstrate our commitment to excellence and reliability.</p>
+            </div>
+            
+            <!-- TODO: Replace placeholder certificate logos with your actual certification images -->
+            <div class="certificate-grid fade-in">
+                <div class="certificate-logo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' text-anchor='middle' dominant-baseline='middle' font-size='12' fill='%2322398e'%3EISO 9001%3C/text%3E%3C/svg%3E" alt="ISO 9001 Certification">
+                </div>
+                <div class="certificate-logo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' text-anchor='middle' dominant-baseline='middle' font-size='12' fill='%2322398e'%3EISO 14001%3C/text%3E%3C/svg%3E" alt="ISO 14001 Certification">
+                </div>
+                <div class="certificate-logo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' text-anchor='middle' dominant-baseline='middle' font-size='12' fill='%2322398e'%3EISO 45001%3C/text%3E%3C/svg%3E" alt="ISO 45001 Certification">
+                </div>
+                <div class="certificate-logo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' text-anchor='middle' dominant-baseline='middle' font-size='10' fill='%2322398e'%3EGDPR Compliant%3C/text%3E%3C/svg%3E" alt="GDPR Compliant">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         INDUSTRIES SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="section" id="industries">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Industries We Serve</h2>
+                <p>Specialized solutions across diverse sectors with deep industry expertise.</p>
+            </div>
+            
+            <div class="industries-grid">
+                <a href="/industries/automotive" class="industry-card fade-in">
+                    <i class="fas fa-car"></i>
+                    <h4>Automotive</h4>
+                </a>
+                
+                <a href="/industries/retail" class="industry-card fade-in">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h4>Retail & E-commerce</h4>
+                </a>
+                
+                <a href="/industries/healthcare" class="industry-card fade-in">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Healthcare</h4>
+                </a>
+                
+                <a href="/industries/technology" class="industry-card fade-in">
+                    <i class="fas fa-microchip"></i>
+                    <h4>Technology</h4>
+                </a>
+                
+                <a href="/industries/manufacturing" class="industry-card fade-in">
+                    <i class="fas fa-cogs"></i>
+                    <h4>Manufacturing</h4>
+                </a>
+                
+                <a href="/industries/food" class="industry-card fade-in">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Food & Beverage</h4>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         CTA BAND
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="cta-band">
+        <div class="cta-content fade-in">
+            <h2>Ready to Transform Your Operations?</h2>
+            <p>Let's discuss how our integrated solutions can drive efficiency and growth for your business.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get Started Today</a>
+                <a href="#" class="btn btn-secondary">Request a Quote</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         NEWS / PR SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="section news-section" id="news">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Latest News & Updates</h2>
+                <p>Stay informed about our latest developments, achievements, and industry insights.</p>
+            </div>
+            
+            <div class="news-grid">
+                <!-- News Card 1 -->
+                <!-- TODO: Replace with actual news article images and content -->
+                <article class="news-card fade-in">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'%3E%3Crect fill='%23e9ecef' width='400' height='220'/%3E%3Ctext x='200' y='110' text-anchor='middle' dominant-baseline='middle' fill='%23adb5bd' font-size='16'%3ENews Image%3C/text%3E%3C/svg%3E" alt="News article image" class="news-image">
+                    <div class="news-content">
+                        <div class="news-date">
+                            <i class="far fa-calendar"></i>
+                            September 15, 2025
+                        </div>
+                        <h4>Pfenning Expands European Operations with New Distribution Center</h4>
+                        <p class="news-excerpt">Our commitment to growth continues with the opening of our state-of-the-art 50,000 sqm facility in central Europe...</p>
+                        <a href="#" class="news-link">
+                            Read more <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- News Card 2 -->
+                <article class="news-card fade-in">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'%3E%3Crect fill='%23e9ecef' width='400' height='220'/%3E%3Ctext x='200' y='110' text-anchor='middle' dominant-baseline='middle' fill='%23adb5bd' font-size='16'%3ENews Image%3C/text%3E%3C/svg%3E" alt="News article image" class="news-image">
+                    <div class="news-content">
+                        <div class="news-date">
+                            <i class="far fa-calendar"></i>
+                            August 28, 2025
+                        </div>
+                        <h4>Sustainability Award: Recognition for Green Logistics Initiatives</h4>
+                        <p class="news-excerpt">We're proud to receive the Industry Excellence Award for our innovative carbon-neutral delivery program...</p>
+                        <a href="#" class="news-link">
+                            Read more <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- News Card 3 -->
+                <article class="news-card fade-in">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'%3E%3Crect fill='%23e9ecef' width='400' height='220'/%3E%3Ctext x='200' y='110' text-anchor='middle' dominant-baseline='middle' fill='%23adb5bd' font-size='16'%3ENews Image%3C/text%3E%3C/svg%3E" alt="News article image" class="news-image">
+                    <div class="news-content">
+                        <div class="news-date">
+                            <i class="far fa-calendar"></i>
+                            July 10, 2025
+                        </div>
+                        <h4>Technology Partnership Enhances Supply Chain Visibility</h4>
+                        <p class="news-excerpt">New AI-powered tracking system provides real-time visibility across our entire logistics network...</p>
+                        <a href="#" class="news-link">
+                            Read more <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         CONTACT FORM SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Get In Touch</h2>
+                <p>Have questions or ready to start a project? We're here to help.</p>
+            </div>
+            
+            <div class="contact-wrapper">
+                <!-- Contact Information -->
+                <div class="contact-info fade-in">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h5>Headquarters</h5>
+                            <p>Pfenning Logistics GmbH<br>
+                            Industriestraße 123<br>
+                            12345 Berlin, Germany</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h5>Phone</h5>
+                            <p>+49 (0) 30 1234 5678<br>
+                            Mon-Fri: 8:00 AM - 6:00 PM CET</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h5>Email</h5>
+                            <p>info@pfenning-logistics.com<br>
+                            support@pfenning-logistics.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h5>Emergency Hotline</h5>
+                            <p>+49 (0) 800 24/7 SERVICE<br>
+                            Available 24/7 for urgent matters</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form fade-in">
+                    <form id="contactForm" novalidate>
+                        <div class="form-success" id="formSuccess">
+                            <i class="fas fa-check-circle"></i>
+                            Thank you! Your message has been sent successfully.
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required aria-required="true">
+                            <span class="form-error">Please enter your full name</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required aria-required="true">
+                            <span class="form-error">Please enter a valid email address</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number (Optional)</label>
+                            <input type="tel" id="phone" name="phone">
+                            <span class="form-error">Please enter a valid phone number</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required aria-required="true"></textarea>
+                            <span class="form-error">Please enter your message</span>
+                        </div>
+                        
+                        <!-- TODO: Implement CAPTCHA integration (e.g., reCAPTCHA) -->
+                        <div class="captcha-placeholder">
+                            <i class="fas fa-robot"></i>
+                            CAPTCHA Placeholder - Integrate reCAPTCHA or hCaptcha here
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Company Info -->
+                <div class="footer-column">
+                    <h4>Pfenning Logistics</h4>
+                    <p>Your trusted partner in logistics, mobility, manufacturing, and personnel solutions. Delivering excellence across industries worldwide.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#industries">Industries</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#news">News & Media</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div class="footer-column">
+                    <h4>Our Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#logistics">Logistics Solutions</a></li>
+                        <li><a href="#mobility">Mobility Services</a></li>
+                        <li><a href="#manufacturing">Manufacturing</a></li>
+                        <li><a href="#personnel">Personnel Leasing</a></li>
+                        <li><a href="#consulting">Supply Chain Consulting</a></li>
+                        <li><a href="#warehousing">Warehousing</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div class="footer-column">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates, industry insights, and exclusive offers.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email address" aria-label="Email for newsletter" required>
+                        <button type="submit" aria-label="Subscribe to newsletter">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <p style="font-size: 0.85rem; margin-top: 1rem; color: var(--gray-500);">
+                        We respect your privacy. Unsubscribe at any time.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pfenning Logistics GmbH. All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#cookies">Cookie Policy</a>
+                    <a href="#imprint">Imprint</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         JAVASCRIPT
+         ═══════════════════════════════════════════════════════════ -->
+    <script>
+        // Console log for QA purposes
+        console.log('%c✓ Pfenning Logistics Homepage Loaded', 'color: #22398e; font-size: 14px; font-weight: bold;');
+        console.log('%cRemember to replace:', 'color: #ff7a00; font-size: 12px;');
+        console.log('  • Logo image (line ~200)');
+        console.log('  • Hero video/images (line ~300)');
+        console.log('  • Certificate logos (line ~500)');
+        console.log('  • News article images (line ~700)');
+        console.log('  • Text content throughout');
+        console.log('  • Implement form backend and CAPTCHA');
+        
+        // ═══════════════════════════════════════════════════════════
+        // STICKY HEADER
+        // ═══════════════════════════════════════════════════════════
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // ═══════════════════════════════════════════════════════════
+        // MOBILE MENU TOGGLE
+        // ═══════════════════════════════════════════════════════════
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileClose = document.getElementById('mobileClose');
+        
+        function openMobileMenu() {
+            mobileNav.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            mobileMenuToggle.setAttribute('aria-expanded', 'true');
+        }
+        
+        function closeMobileMenu() {
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        }
+        
+        mobileMenuToggle.addEventListener('click', openMobileMenu);
+        mobileClose.addEventListener('click', closeMobileMenu);
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+        
+        // Close mobile menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
+                closeMobileMenu();
+            }
+        });
+        
+        // ═══════════════════════════════════════════════════════════
+        // INTERSECTION OBSERVER FOR FADE-IN ANIMATIONS
+        // ═══════════════════════════════════════════════════════════
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all fade-in elements
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach(el => observer.observe(el));
+        
+        // ═══════════════════════════════════════════════════════════
+        // CONTACT FORM VALIDATION
+        // ═══════════════════════════════════════════════════════════
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        
+        // Email validation regex
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        // Phone validation regex (optional field)
+        const phoneRegex = /^[\d\s\+\-\(\)]+$/;
+        
+        function validateField(input) {
+            const formGroup = input.closest('.form-group');
+            const value = input.value.trim();
+            
+            // Reset error state
+            formGroup.classList.remove('error');
+            
+            // Check if required field is empty
+            if (input.hasAttribute('required') && !value) {
+                formGroup.classList.add('error');
+                return false;
+            }
+            
+            // Validate email
+            if (input.type === 'email' && value && !emailRegex.test(value)) {
+                formGroup.classList.add('error');
+                return false;
+            }
+            
+            // Validate phone (only if filled)
+            if (input.type === 'tel' && value && !phoneRegex.test(value)) {
+                formGroup.classList.add('error');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Real-time validation on blur
+        const formInputs = contactForm.querySelectorAll('input, textarea');
+        formInputs.forEach(input => {
+            input.addEventListener('blur', () => validateField(input));
+            input.addEventListener('input', () => {
+                if (input.closest('.form-group').classList.contains('error')) {
+                    validateField(input);
+                }
+            });
+        });
+        
+        // Form submission
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            // Validate all fields
+            formInputs.forEach(input => {
+                if (!validateField(input)) {
+                    isValid = false;
+                }
+            });
+            
+            if (isValid) {
+                // TODO: Implement actual form submission to backend
+                // For now, just show success message
+                console.log('Form submitted successfully!');
+                console.log('Form data:', {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    message: document.getElementById('message').value
+                });
+                
+                // Show success message
+                formSuccess.classList.add('show');
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    formSuccess.classList.remove('show');
+                }, 5000);
+                
+                // Scroll to success message
+                formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                // Scroll to first error
+                const firstError = contactForm.querySelector('.form-group.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+        
+        // ═══════════════════════════════════════════════════════════
+        // NEWSLETTER FORM
+        // ═══════════════════════════════════════════════════════════
+        const newsletterForm = document.getElementById('newsletterForm');
+        
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = newsletterForm.querySelector('input[type="email"]');
+            const email = emailInput.value.trim();
+            
+            if (emailRegex.test(email)) {
+                // TODO: Implement newsletter subscription backend
+                console.log('Newsletter subscription:', email);
+                alert('Thank you for subscribing to our newsletter!');
+                emailInput.value = '';
+            } else {
+                alert('Please enter a valid email address');
+            }
+        });
+        
+        // ═══════════════════════════════════════════════════════════
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ═══════════════════════════════════════════════════════════
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                
+                // Don't prevent default for empty hash or just "#"
+                if (href === '#' || !href) return;
+                
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ═══════════════════════════════════════════════════════════
+        // KEYBOARD NAVIGATION IMPROVEMENTS
+        // ═══════════════════════════════════════════════════════════
+        // Handle dropdown menus with keyboard
+        const dropdowns = document.querySelectorAll('.dropdown');
+        
+        dropdowns.forEach(dropdown => {
+            const link = dropdown.querySelector('.nav-link');
+            const menu = dropdown.querySelector('.dropdown-menu, .mega-menu');
+            
+            if (link && menu) {
+                link.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const isExpanded = link.getAttribute('aria-expanded') === 'true';
+                        link.setAttribute('aria-expanded', !isExpanded);
+                        menu.style.display = isExpanded ? 'none' : 'block';
+                    }
+                });
+                
+                // Close on Escape
+                dropdown.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        link.setAttribute('aria-expanded', 'false');
+                        menu.style.display = 'none';
+                        link.focus();
+                    }
+                });
+            }
+        });
+        
+        // ═══════════════════════════════════════════════════════════
+        // LAZY LOADING FOR HERO VIDEO
+        // ═══════════════════════════════════════════════════════════
+        const heroVideo = document.querySelector('.hero-video');
+        if (heroVideo && heroVideo.tagName === 'VIDEO') {
+            // Only autoplay if video sources are properly set
+            const sources = heroVideo.querySelectorAll('source');
+            let hasValidSources = false;
+            
+            sources.forEach(source => {
+                if (source.src && !source.src.includes('your-video-file')) {
+                    hasValidSources = true;
+                }
+            });
+            
+            if (!hasValidSources) {
+                console.warn('⚠️ Hero video sources not configured. Please replace video URLs.');
+            }
+        }
+        
+        // ═══════════════════════════════════════════════════════════
+        // PERFORMANCE: Reduce animations on low-performance devices
+        // ═══════════════════════════════════════════════════════════
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        
+        if (prefersReducedMotion.matches) {
+            document.documentElement.style.setProperty('--transition-fast', '0s');
+            document.documentElement.style.setProperty('--transition-normal', '0s');
+            document.documentElement.style.setProperty('--transition-slow', '0s');
+            
+            // Disable animations
+            document.querySelectorAll('.fade-in').forEach(el => {
+                el.style.opacity = '1';
+                el.style.transform = 'none';
+            });
+        }
+        
+        // ═══════════════════════════════════════════════════════════
+        // QA CHECKLIST OUTPUT
+        // ═══════════════════════════════════════════════════════════
+        console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'color: #22398e;');
+        console.log('%cQA CHECKLIST:', 'color: #22398e; font-weight: bold; font-size: 14px;');
+        console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'color: #22398e;');
+        console.log('☐ Hero video/image loads correctly');
+        console.log('☐ Mobile view responsive (test in DevTools)');
+        console.log('☐ Keyboard navigation works (Tab, Enter, Escape)');
+        console.log('☐ Contact form validation triggers correctly');
+        console.log('☐ Intersection Observer animations work');
+        console.log('☐ All placeholder content replaced');
+        console.log('☐ Mobile hamburger menu opens/closes');
+        console.log('☐ Links and buttons are clickable');
+        console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'color: #22398e;');
+        
+        // Mark page as fully loaded
+        window.addEventListener('load', () => {
+            console.log('%c✓ All resources loaded successfully', 'color: #28a745; font-weight: bold;');
+        });
+    </script>
+</body>
+</html>
